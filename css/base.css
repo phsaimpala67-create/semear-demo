@@ -1,0 +1,57 @@
+:root {
+  --bg: #0B0A09;
+  --bg2: #0F0D0A;
+  --card: #161310;
+  --line: #2A2519;
+  --gold: #D9A93A;
+  --gold2: #F0C85A;
+  --cream: #F3EBD3;
+  --sand: #B9AE95;
+  --live: #E5484D;
+  --wa: #25D366;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font: 400 16px/1.55 var(--sans);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font: 600 15px var(--sans);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .15s, background .2s, border-color .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-gold { background: var(--gold); color: #14110A; }
+.btn-gold:hover { background: var(--gold2); }
+.btn-line { border-color: var(--gold); color: var(--gold); background: transparent; }
+.btn-line:hover { background: rgba(217, 169, 58, .1); }
+.btn-wa { background: var(--wa); color: #0B0A09; }
+
+:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

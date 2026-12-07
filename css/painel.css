@@ -1,0 +1,72 @@
+body.painel { padding: 60px 0 84px; }
+
+.pbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 30; height: 60px;
+  display: flex; align-items: center; gap: 10px; padding: 0 20px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.pbar img { height: 28px; width: auto; }
+.pbar strong { font: 700 20px var(--serif); }
+.pbar a { margin-left: auto; font: 500 13px var(--sans); color: var(--gold); text-decoration: none; padding: 10px 0; }
+
+.p-wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; }
+.demo-note {
+  max-width: 520px; margin: 14px auto 0; padding: 10px 20px;
+  font-size: 13px; color: var(--sand);
+}
+.demo-note div { border: 1px dashed #3a3426; border-radius: 10px; padding: 10px 12px; }
+
+.tab { display: none; padding-top: 18px; }
+.tab.on { display: block; animation: entra .25s ease; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.p-titulo { margin: 0 0 12px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.p-sub { margin: 22px 0 10px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+
+.grande { width: 100%; flex-direction: column; gap: 2px; min-height: 64px; }
+.grande small { font: 400 12px var(--sans); }
+
+.item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 10px; color: var(--cream); font: inherit; cursor: default;
+}
+button.item { cursor: pointer; }
+button.item:hover { border-color: var(--gold); }
+.item .t { margin: 0; font: 500 15px var(--sans); }
+.item .s { margin: 3px 0 0; font-size: 13px; color: var(--sand); }
+.item .s.av { color: var(--gold2); }
+.chip { flex: none; font: 600 12px var(--sans); border-radius: 20px; padding: 4px 10px; border: 1px solid #3a3426; color: var(--sand); }
+.chip.on { background: var(--gold); border-color: var(--gold); color: #14110A; }
+
+.form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.form[hidden] { display: none; }
+.form label { display: block; margin: 0 0 6px; font: 500 13px var(--sans); color: var(--sand); }
+.form input[type=text], .form input[type=date], .form input[type=time], .form input[type=tel], .form textarea {
+  width: 100%; background: var(--bg); border: 1px solid #3a3426; border-radius: 10px;
+  padding: 12px; margin-bottom: 14px; color: var(--cream); font: 400 16px var(--sans);
+}
+.form textarea { min-height: 84px; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--gold2); outline-offset: 1px; border-color: var(--gold); }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.liga { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font: 500 15px var(--sans); }
+.liga input { width: 22px; height: 22px; accent-color: var(--gold); }
+.linha-bt { display: flex; gap: 10px; margin-top: 8px; }
+.linha-bt .btn { flex: 1; }
+.btn-peq { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+
+.tabs {
+  position: fixed; inset: auto 0 0 0; z-index: 30; display: flex;
+  height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+  background: var(--card); border-top: 1px solid var(--line);
+}
+.tabs button { flex: 1; background: none; border: 0; color: var(--sand); font: 500 13px var(--sans); cursor: pointer; }
+.tabs button.on { color: var(--gold); font-weight: 600; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 40;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--cream); color: #14110A; font: 600 14px var(--sans);
+  padding: 12px 18px; border-radius: 12px; transition: opacity .25s, transform .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

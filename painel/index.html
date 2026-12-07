@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0A09">
+<title>Painel Semear</title>
+<link rel="icon" href="../img/simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/painel.css">
+</head>
+<body class="painel">
+
+<header class="pbar">
+  <img src="../img/simbolo.png" alt="">
+  <strong>Painel Semear</strong>
+  <a href="../">Ver o site</a>
+</header>
+
+<div class="demo-note"><div>Demonstração: o que você muda aqui fica salvo só neste aparelho e aparece no site de teste. Não há login nem servidor ainda.</div></div>
+
+<main class="p-wrap">
+
+  <!-- INÍCIO -->
+  <section class="tab on" id="tab-inicio">
+    <button class="btn btn-gold grande" id="abrir-aviso" type="button">Aviso rápido<small>Avise a igreja em menos de um minuto</small></button>
+
+    <form class="form" id="form-aviso" hidden style="margin-top:12px">
+      <label for="aviso-txt">Texto do aviso (aparece no topo do site)</label>
+      <textarea id="aviso-txt" maxlength="160" placeholder="Ex.: Hoje não haverá culto de Koinonia."></textarea>
+      <div class="linha-bt">
+        <button class="btn btn-gold" type="submit">Publicar</button>
+        <button class="btn btn-line" type="button" id="tirar-aviso">Remover aviso</button>
+      </div>
+    </form>
+
+    <h2 class="p-sub">Esta semana</h2>
+    <div id="semana"></div>
+
+    <h2 class="p-sub">Missões</h2>
+    <div class="item"><div><p class="t">Aviso de missões</p><p class="s" id="missoes-s">Aparece sozinho no último domingo do mês.</p></div><span class="chip on">Automático</span></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="tab" id="tab-agenda">
+    <div id="agenda-vista">
+      <h2 class="p-titulo">Agenda semanal</h2>
+      <div id="agenda-itens"></div>
+    </div>
+    <form class="form" id="form-agenda" hidden>
+      <h2 class="p-titulo" id="ed-titulo">Editar item</h2>
+      <label for="ed-nome">Nome</label>
+      <input type="text" id="ed-nome" maxlength="60">
+      <div class="duas">
+        <div><label for="ed-dia">Dia</label><input type="text" id="ed-dia" maxlength="20"></div>
+        <div><label for="ed-hora">Horário</label><input type="time" id="ed-hora"></div>
+      </div>
+      <label for="ed-desc">Descrição (opcional)</label>
+      <input type="text" id="ed-desc" maxlength="100">
+      <label for="ed-aviso">Aviso temporário (aparece no site até você apagar)</label>
+      <input type="text" id="ed-aviso" maxlength="120" placeholder="Ex.: Esta semana não haverá aula.">
+      <div class="liga"><label for="ed-ativo" style="margin:0">Aparece na agenda</label><input type="checkbox" id="ed-ativo"></div>
+      <div class="liga"><label for="ed-vivo" style="margin:0">Transmitido ao vivo</label><input type="checkbox" id="ed-vivo"></div>
+      <div class="linha-bt">
+        <button class="btn btn-gold" type="submit">Salvar</button>
+        <button class="btn btn-line" type="button" id="ed-voltar">Voltar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="tab" id="tab-eventos">
+    <h2 class="p-titulo">Eventos especiais</h2>
+    <div id="eventos-itens"></div>
+    <h2 class="p-sub">Novo evento</h2>
+    <form class="form" id="form-evento">
+      <label for="ev-titulo">Nome do evento</label>
+      <input type="text" id="ev-titulo" maxlength="60" placeholder="Ex.: Conferência de jovens" required>
+      <div class="duas">
+        <div><label for="ev-data">Data</label><input type="date" id="ev-data"></div>
+        <div><label for="ev-hora">Horário</label><input type="time" id="ev-hora"></div>
+      </div>
+      <label for="ev-local">Local (opcional)</label>
+      <input type="text" id="ev-local" maxlength="80">
+      <button class="btn btn-gold" type="submit" style="width:100%">Adicionar evento</button>
+    </form>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="tab" id="tab-ajustes">
+    <h2 class="p-titulo">Ajustes</h2>
+    <form class="form" id="form-ajustes">
+      <label for="aj-wa">WhatsApp da igreja (com DDD)</label>
+      <input type="tel" id="aj-wa" inputmode="numeric" placeholder="11962827682">
+      <label for="aj-pix">Chave Pix</label>
+      <input type="text" id="aj-pix" maxlength="60">
+      <button class="btn btn-gold" type="submit" style="width:100%">Salvar ajustes</button>
+    </form>
+    <div class="item"><div><p class="t">Textos do site</p><p class="s">Visão, missão e lema</p></div><span class="chip">No projeto final</span></div>
+    <div class="item"><div><p class="t">Quem acessa o painel</p><p class="s">Pastor e ministério de mídia, cada um com a própria conta</p></div><span class="chip">No projeto final</span></div>
+    <h2 class="p-sub">Demonstração</h2>
+    <button class="btn btn-line" id="restaurar" type="button" style="width:100%">Restaurar dados de exemplo</button>
+  </section>
+
+</main>
+
+<nav class="tabs" aria-label="Seções do painel">
+  <button type="button" data-tab="inicio" class="on">Início</button>
+  <button type="button" data-tab="agenda">Agenda</button>
+  <button type="button" data-tab="eventos">Eventos</button>
+  <button type="button" data-tab="ajustes">Ajustes</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/dados.js"></script>
+<script src="../js/painel.js"></script>
+</body>
+</html>

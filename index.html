@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0A09">
+<title>Comunidade Cristã Semear</title>
+<meta name="description" content="Comunidade Cristã Semear, em Suzano-SP. Agenda, eventos, contribuição e contato.">
+<link rel="icon" href="img/simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top" id="topo">
+  <a class="brand" href="#topo" aria-label="Comunidade Cristã Semear, início">
+    <img src="img/simbolo.png" alt="">
+    <span>Semear</span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#visao">Quem somos</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#contribuir">Contribuir</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#visao">Quem somos</a>
+  <a href="#agenda">Agenda</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#contribuir">Contribuir</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<div class="aviso" id="aviso" hidden></div>
+
+<section class="hero">
+  <img class="bg" src="img/hero.jpg" alt="Culto de louvor na Comunidade Cristã Semear">
+  <div class="hero-in">
+    <img class="hero-logo" src="img/simbolo.png" alt="Símbolo da Comunidade Cristã Semear">
+    <span class="pill" id="pill"><span class="dot"></span><span id="pill-txt">Culto ao vivo aos domingos, 18h</span></span>
+    <h1>Comunidade Cristã Semear</h1>
+    <p class="lema">Para os de fora, evangelização; para os de dentro, edificação.</p>
+    <div class="acoes">
+      <a class="btn btn-gold" href="#agenda">Ver agenda</a>
+      <a class="btn btn-line" href="#contribuir">Contribuir</a>
+      <a class="btn btn-line" id="btn-assistir" href="https://www.youtube.com/@SemearSuzano/videos" target="_blank" rel="noopener">Assistir aos cultos anteriores</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visao">
+  <div class="wrap rv">
+    <p class="eyebrow">Quem somos</p>
+    <p class="rotulo">VISÃO</p>
+    <p class="titulo">Ser uma família, proclamando o evangelho de Cristo, gerando discípulos e manifestando ao mundo em redor a glória de Deus.</p>
+    <p class="rotulo">MISSÃO</p>
+    <p class="titulo" style="margin-bottom:0">Amar a Deus, levar o evangelho a todos os homens e os cristãos à maturidade.</p>
+    <p class="final">Para os de fora, evangelização; para os de dentro, edificação.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="agenda">
+  <div class="wrap rv">
+    <p class="eyebrow">Agenda semanal</p>
+    <div id="agenda-lista"></div>
+    <p class="nota">No último domingo do mês, normalmente não há transmissão: é o dia de conscientização missionária.</p>
+  </div>
+</section>
+
+<section class="sec" id="eventos">
+  <div class="wrap rv">
+    <p class="eyebrow">Próximos eventos</p>
+    <div class="cartoes" id="eventos-lista"></div>
+    <p class="nota">Conferências e outros eventos aparecem aqui e saem sozinhos depois da data.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="contribuir">
+  <div class="wrap rv">
+    <p class="eyebrow">Contribuição</p>
+    <blockquote style="margin:0">
+      <p class="versiculo">“Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.”</p>
+      <p class="ref">2 Coríntios 9:7</p>
+    </blockquote>
+    <p class="texto">Você é fruto de dízimos e ofertas: se um dia alguém pregou para você, possivelmente essa pessoa foi enviada por uma igreja, ou pertencia a uma igreja que se sustentava por dízimos e ofertas. Contribua por amor a Deus e para o avanço do reino de Deus, não por barganhas ou cobiça.</p>
+
+    <div class="card pix">
+      <small>Chave Pix (CNPJ)</small>
+      <strong id="pix-chave">13.517.916/0001-65</strong>
+      <button class="btn btn-gold" id="copiar" type="button">Copiar chave</button>
+    </div>
+
+    <div class="card" id="card-passos">
+      <div class="passo">
+        <span class="num">1</span>
+        <div><h3>Dízimos e ofertas</h3><p>Faça o Pix para a chave acima, no valor que você propôs no coração.</p></div>
+      </div>
+      <div class="passo">
+        <span class="num">2</span>
+        <div><h3>Oferta missionária <span class="hoje" id="tag-hoje" hidden>HOJE</span></h3><p>No último domingo do mês, some R$ 0,01 ao valor para identificarmos a sua oferta. Exemplo: R$ 50,00 vira R$ 50,01.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contato">
+  <div class="wrap rv">
+    <p class="eyebrow">Contato</p>
+    <p class="end">Rua Paraná, 33 · Suzano-SP</p>
+    <p class="fone" id="wa-label">(11) 96282-7682</p>
+    <div class="contato">
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Paran%C3%A1+33+Suzano+SP" target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn btn-wa" id="wa-contato" href="https://wa.me/5511962827682" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .600l-.4.600-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.200 1.300 2.500 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l1.800.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <a class="btn btn-line" href="https://www.instagram.com/semearsuzano" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg>
+        Instagram @semearsuzano
+      </a>
+      <a class="btn btn-line" href="https://www.youtube.com/@SemearSuzano" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.500v5l4.500-2.500z" fill="currentColor"/></svg>
+        YouTube @SemearSuzano
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  Comunidade Cristã Semear · Suzano-SP<br>
+  Protótipo de demonstração
+</footer>
+
+<a class="wa-flut" id="wa-flut" href="https://wa.me/5511962827682?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Comunidade%20Crist%C3%A3%20Semear." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .600l-.4.600-.4.500c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.200 1.300 2.500 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l1.800.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+</a>
+
+<script src="js/dados.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
